@@ -1,10 +1,11 @@
+import AppleClock from "@/components/apple-clock";
 import StackedCards from "@/components/stacked-cards";
 import Image from "next/image";
 
 export default function Home() {
   return (
     <>
-      <div className="bg-zinc-50 font-sans">
+      <div className="font-sans">
         <div className="flex items-center justify-center flex-col min-h-screen p-5">
           <div className="flex flex-col items-center justify-center gap-2">
             <h1 className="text-4xl font-semibold text-center">Inspired by Apple <br /> <span className="font-normal mt-2 block">Crafted for the Web</span></h1>
@@ -19,8 +20,13 @@ export default function Home() {
           </div>
         </div>
 
-        <section className="w-full px-5 pb-5">
+        <section id="desktop-experience" className="w-full px-5 pb-5 flex flex-col items-center justify-center">
+          <h1 className="text-4xl font-semibold text-center mb-8">Mini Desktop Experience</h1>
           <StackedCards />
+        </section>
+
+        <section id="bento-showcase" className="w-full flex items-center justify-center">
+          <AppleClock />
         </section>
       </div>
     </>
