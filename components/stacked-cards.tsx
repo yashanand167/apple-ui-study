@@ -1,6 +1,6 @@
 "use client"
 
-import { motion } from 'motion/react'
+import { arc, motion } from 'motion/react'
 import { useCallback, useState } from 'react'
 import { Music, File, Mail, Minus } from 'lucide-react';
 import { Globe } from 'lucide-react';
@@ -35,6 +35,12 @@ export default function StackedCards() {
     ]
 
     const [isMinimized, setIsMinimized] = useState(false)
+    const arcPath = arc({
+        strength: 1,
+        peak: 0.5,
+        rotate: true,
+        direction: 'ccw'
+    });
 
     return (
         <div
@@ -45,7 +51,13 @@ export default function StackedCards() {
         >
             {!isMinimized && (
                 <div className='absolute inset-0 flex items-center justify-center'>
-                    <motion.div className='pointer-events-auto z-20 flex w-72 cursor-grab flex-col overflow-hidden shadow-sm shadow-black/10 ring-1 ring-black/10 active:cursor-grabbing bg-white rounded-2xl'>
+                    <motion.div
+                        layoutId='card-image-container'
+                        className='pointer-events-auto z-20 p-2 flex w-72 cursor-grab flex-col overflow-hidden shadow-sm shadow-black/10 ring-1 ring-black/10 active:cursor-grabbing bg-white rounded-2xl'
+                        drag
+                        dragMomentum={false}
+                        transition={{ path: arcPath }}
+                    >
                         <div className='h-10 flex items-center justify-end px-2'>
                             <button
                                 onClick={() => setIsMinimized(true)}
@@ -54,15 +66,15 @@ export default function StackedCards() {
                                 <Minus size={16} />
                             </button>
                         </div>
-                        <div className='h-32'>
-                            
+                        <div className='aspect-video overflow-hidden shadow-sm shadow-black/10 ring-1 ring-black/10 rounded-lg'>
+                            <img src={cardBg} alt='image' className='w-full h-full object-cover rounded-lg' />
                         </div>
                     </motion.div>
                 </div>
             )}
             <motion.div
                 animate={{
-                    width: isMinimized ? '20rem' : '14rem'
+                    width: isMinimized ? '20rem' : '16rem'
                 }}
                 className='mx-auto shadow-top-border mb-8 flex items-start gap-2 justify-start p-2 rounded-2xl backdrop-blur-sm border border-white/30'
             >
@@ -81,6 +93,20 @@ export default function StackedCards() {
                         <icon.icon size={24} />
                     </motion.button>
                 ))}
+                {isMinimized && (
+                    <motion.div
+                        className='p-1 bg-white rounded-xl'
+                        layoutId='card-image-container'
+                        transition={{ path: arcPath }}
+                    >
+                        <motion.button
+                            onClick={() => setIsMinimized(false)}
+                            className='flex size-12 items-center justify-center overflow-hidden rounded-lg'
+                        >
+                            <img className='h-full w-full rounded-md object-cover' src={cardBg} alt='image' />
+                        </motion.button>
+                    </motion.div>
+                )}
             </motion.div>
         </div>
     )
