@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { useCallback, useState } from 'react'
-import { Notebook, Music, Calendar, File, Mail, Minus } from 'lucide-react';
+import { Music, File, Mail, Minus } from 'lucide-react';
 import { Globe } from 'lucide-react';
 
 export default function StackedCards() {
@@ -53,6 +53,9 @@ export default function StackedCards() {
                             >
                                 <Minus size={16} />
                             </button>
+                        </div>
+                        <div className='h-32'>
+                            
                         </div>
                     </motion.div>
                 </div>
