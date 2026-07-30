@@ -1,4 +1,5 @@
-import AppleClock from "@/components/apple-clock";
+import AppleClock from "@/components/bento/apple-clock";
+import ThemeCard from "@/components/bento/theme-card";
 import StackedCards from "@/components/stacked-cards";
 import Image from "next/image";
 
@@ -27,6 +28,7 @@ export default function Home() {
 
         <section id="bento-showcase" className="w-full flex items-center justify-center">
           <AppleClock />
+          <ThemeCard />
         </section>
       </div>
     </>

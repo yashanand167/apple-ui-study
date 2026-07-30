@@ -39,7 +39,7 @@ export default function StackedCards() {
         strength: 1,
         peak: 0.5,
         rotate: true,
-        direction: 'ccw'
+        direction: 'cw'
     });
 
     return (
